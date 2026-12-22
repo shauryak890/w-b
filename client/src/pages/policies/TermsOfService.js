@@ -97,6 +97,6 @@ const sections = [
 ];
 
 export default function TermsOfService() {
-  usePageMeta('Terms of Service', 'The terms that apply when you use Whites & Brights laundry and dry cleaning services.');
+  usePageMeta();
   return <LegalLayout eyebrow="Legal" title="Terms of" accent="service." lastUpdated="May 19, 2025" sections={sections} />;
 }

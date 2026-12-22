@@ -1,31 +1,37 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { pageFor, canonicalUrl, PAGES } from '../seo/pages';
 
-const SITE = 'Whites & Brights';
+const setMeta = (selector, attr, key, value) => {
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = document.createElement(selector.startsWith('link') ? 'link' : 'meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute(selector.startsWith('link') ? 'href' : 'content', value);
+};
 
 /**
- * Sets the document title and meta description while a page is mounted,
- * restoring the previous values on unmount.
- * Pass a full title to override the "<title> | Whites & Brights" format.
+ * Keeps the document head in step with src/seo/pages.js on client-side navigation.
+ * The same values are written into each page's static HTML by scripts/prerender.js.
  */
-export default function usePageMeta(title, description, { full = false } = {}) {
+export default function usePageMeta() {
+  const { pathname } = useLocation();
+
   useEffect(() => {
-    const prevTitle = document.title;
-    let meta = document.querySelector('meta[name="description"]');
-    const created = !meta;
-    if (created) {
-      meta = document.createElement('meta');
-      meta.setAttribute('name', 'description');
-      document.head.appendChild(meta);
+    const page = pageFor(pathname);
+    document.title = page.title;
+    setMeta('meta[name="description"]', 'name', 'description', page.description);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', page.title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', page.description);
+
+    const canonical = document.head.querySelector('link[rel="canonical"]');
+    if (PAGES[pathname]) {
+      setMeta('link[rel="canonical"]', 'rel', 'canonical', canonicalUrl(pathname));
+      setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl(pathname));
+    } else if (canonical) {
+      canonical.remove();
     }
-    const prevDescription = meta.getAttribute('content');
-
-    document.title = full || !title ? title || prevTitle : `${title} | ${SITE}`;
-    if (description) meta.setAttribute('content', description);
-
-    return () => {
-      document.title = prevTitle;
-      if (created) meta.remove();
-      else meta.setAttribute('content', prevDescription);
-    };
-  }, [title, description, full]);
+  }, [pathname]);
 }

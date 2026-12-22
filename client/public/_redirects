@@ -1,5 +1,5 @@
 # The APK is no longer self-hosted — send old download links to Google Play.
 /downloads/*  https://play.google.com/store/apps/details?id=com.whitesandbrights.app  301!
 
-# SPA fallback: everything else renders the React app.
-/*  /index.html  200
+# No SPA catch-all: every public page is pre-rendered (see scripts/prerender.js),
+# and anything else is answered by 404.html with a real 404 status.

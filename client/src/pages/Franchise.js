@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Box,
   Container,
@@ -11,42 +11,38 @@ import {
   Stack,
   HStack,
   Icon,
-  Collapse,
   Link,
 } from '@chakra-ui/react';
 import {
   PiArrowUpRight,
-  PiCaretDownBold,
   PiCheckBold,
+  PiPlusBold,
   PiPhoneLight,
   PiQuotesFill,
 } from 'react-icons/pi';
 import { Link as RouterLink } from 'react-router-dom';
 import { SectionIntro } from '../components/PageHero';
 import FaqList from '../components/FaqList';
-import { MotionBox, Reveal, StaggerGroup, Accent, ArrowButton, Bezel, Counter, fadeUp, Label, NumberedRows } from '../components/ui';
-import { EASE } from '../theme';
+import { MotionBox, Reveal, StaggerGroup, Accent, ArrowButton, Bezel, fadeUp, Label, NumberedRows } from '../components/ui';
 import { PHONE_DISPLAY, PHONE_TEL } from '../data/business';
 import usePageMeta from '../hooks/usePageMeta';
 
 const APPLY_URL = '/contact?enquiry=franchise';
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=1800&q=80';
 
-const stats = [
-  { value: 25000, prefix: '₹', suffix: ' Cr', label: 'Indian laundry market', note: 'Growing 8.7% a year' },
-  { text: '50–60%', label: 'Profit margin', note: 'In premium urban markets' },
-  { text: '16–18', label: 'Months to ROI', note: 'Average payback period' },
-  { value: 80, suffix: '%', label: 'Customer retention', note: 'With subscription models' },
+// Owner-confirmed facts (22 Dec 2026). Do not add payback periods, profit margins
+// or time-to-open figures to this page, its FAQs or its meta tags.
+const facts = [
+  { value: 'Rs 15 lakh', label: '+ 18% GST', note: 'Rs 17.7 lakh in total, franchise fee included' },
+  { value: '300–350', label: 'sq ft of space', note: 'For a Smart Laundry Point' },
+  { value: '6%', label: 'of monthly net profit', note: 'Royalty, from month 4' },
+  { value: '5 years', label: 'Agreement', note: 'Renewable' },
 ];
 
 const reasons = [
   {
-    title: 'Recession-proof demand',
-    text: 'Clothes need cleaning in every economy. Laundry stays an essential, repeat service even in downturns.',
-  },
-  {
-    title: 'Cash-based, predictable revenue',
-    text: 'Customers pay on delivery or by subscription — healthy daily cash flow with almost no receivables.',
+    title: 'Cash-based revenue',
+    text: 'Customers pay on delivery or by subscription.',
   },
   {
     title: 'No experience required',
@@ -54,54 +50,29 @@ const reasons = [
   },
 ];
 
-const models = [
-  {
-    tier: 'Smart Laundry Point',
-    name: 'Smart Point',
-    type: 'FOFO · Franchise owned, franchise operated',
-    tagline: 'A compact store-front for high-traffic locations, with processing at a central facility.',
-    total: '₹15,00,000',
-    space: '300–350 sq.ft',
-    items: [
-      ['Store setup & premium interior (one-time)', '₹3,50,000'],
-      ['Commercial machine package', '₹7,50,000'],
-      ['POS + software + app integration', '₹1,00,000'],
-      ['Delivery, marketing & chemical support kit', '₹3,00,000'],
-    ],
-  },
-  {
-    tier: 'W&B Prime Franchise',
-    name: 'Prime Franchise',
-    type: 'FOFO · Franchise owned, franchise operated',
-    tagline: 'A complete store with in-house processing, advanced equipment and shoe care.',
-    total: '₹25,10,000',
-    space: '400–500 sq.ft',
-    items: [
-      ['Franchise fee', '₹2,50,000'],
-      ['Store setup & premium interior', '₹4,00,000'],
-      ['Commercial machine package', '₹9,60,000'],
-      ['Vacuum steam iron press table set (×2)', '₹1,50,000'],
-      ['Shoe washer with sterilisation', '₹1,20,000'],
-      ['Shoe dryer (20 pair)', '₹1,10,000'],
-      ['Spotting machine, 2-gun with boiler', '₹1,20,000'],
-      ['POS + software + app integration', '₹1,00,000'],
-      ['Delivery, marketing & chemical support kit', '₹3,00,000'],
-    ],
-  },
-  {
-    tier: 'W&B Signature Enterprise',
-    name: 'Laundry Hub + 10 CC',
-    type: 'FOCO · Franchise owned, company operated',
-    tagline: 'A full processing hub with 10 collection centres — we run operations, you own the business.',
-    total: '₹1.00–1.21 Cr',
-    space: '1,500–2,000 sq.ft',
-    featured: true,
-    items: [
-      ['Processing hub', 'All services on-site'],
-      ['Collection centres included', '10'],
-      ['Operations', 'Managed by W&B'],
-    ],
-  },
+const included = [
+  'LG 15 kg washer',
+  'LG 15 kg dryer',
+  'Automatic steam iron table',
+  'Laundry and shoe-care chemicals',
+  'Packaging',
+  'Branding',
+  'Software',
+  'Help with staffing',
+];
+
+const extra = [
+  'Shop rent and deposit',
+  'The refundable security deposit',
+  'Machine transport and installation',
+  'Working capital',
+];
+
+// Larger formats: owner-confirmed sizes and operating model only. Prices are
+// on request; never add payback, margin or guarantee claims here.
+const formats = [
+  { name: 'W&B Prime', space: '400–500 sq ft', model: 'Franchise owned and operated' },
+  { name: 'W&B Signature Enterprise', space: '1,500–2,000 sq ft', model: 'Franchise owned, company operated' },
 ];
 
 const support = [
@@ -115,10 +86,12 @@ const support = [
   },
   {
     title: 'Ongoing operations',
-    items: ['Supply chain management', 'Regular business reviews & coaching', '24/7 operational helpdesk', 'Continuous training & updates'],
+    items: ['Supply chain management', 'Regular business reviews & coaching', 'Continuous training & updates'],
   },
 ];
 
+// Hidden until the owner confirms them (22 Dec 2026): set to true to show.
+const SHOW_TESTIMONIALS = false;
 const testimonials = [
   {
     quote:
@@ -141,100 +114,39 @@ const steps = [
   { title: 'Grand opening', text: 'Sign, train, set up — and open your Whites & Brights store.' },
 ];
 
+// Owner-approved FAQs, word for word (total and outlet answer updated 22 Dec 2026)
 const faqs = [
   {
-    q: 'Do I need prior experience in the laundry industry?',
-    a: 'No. Our training programme covers everything you need to run the business, and we keep supporting you after launch.',
+    q: 'How much does the franchise cost?',
+    a: 'Rs 15 lakh + 18% GST (Rs 17.7 lakh in total) for a Smart Laundry Point, including the franchise fee.',
   },
+  { q: 'What royalty do I pay?', a: '6% of monthly net profit, from month 4. There is no royalty in the first three months.' },
+  { q: 'How much space do I need?', a: '300-350 sq ft.' },
+  { q: 'How many staff do I need?', a: 'Our standard is one all-rounder and one driver.' },
+  { q: 'How long is the agreement?', a: 'Five years, renewable.' },
   {
-    q: 'How long does it take to open?',
-    a: 'Typically 3–4 months from signing to opening — covering location selection, lease, build-out, equipment installation, hiring and training.',
-  },
-  {
-    q: 'What ongoing fees will I pay?',
-    a: 'A royalty of 6% of gross sales (support, technology and brand development) and a 2% marketing contribution. There are no hidden fees.',
-  },
-  {
-    q: 'Can I own more than one franchise?',
-    a: 'Yes. After running your first location for at least 6 months you can apply for more, with reduced franchise fees for additional units.',
-  },
-  {
-    q: 'Which territories are available?',
-    a: 'We are expanding across tier 1 and tier 2 cities in India. We will walk you through available territories during the application process.',
+    q: 'Where are your outlets?',
+    a: 'Three in Patna: Sona Market and RK Puram in Danapur, and Phulwari Sharif.',
   },
 ];
 
 /* ------------------------------------------------------------------ */
 
-const ModelCard = ({ m }) => {
-  const [open, setOpen] = useState(false);
-  const dark = !!m.featured;
-  const muted = dark ? 'whiteAlpha.700' : 'gray.600';
-  const line = dark ? 'whiteAlpha.200' : 'gray.100';
-
-  return (
-    <Bezel h="100%" dark={dark} inner={{ bg: dark ? 'ink.900' : 'white', color: dark ? 'white' : 'ink.900', p: { base: 6, md: 8 }, display: 'flex', flexDirection: 'column' }}>
-      <Text fontSize="11px" letterSpacing="0.16em" textTransform="uppercase" color={dark ? 'brand.200' : 'brand.700'} fontWeight={500}>
-        {m.tier}
-      </Text>
-      <Heading mt={3} fontSize={{ base: '2xl', md: '28px' }} fontWeight={500}>
-        {m.name}
-      </Heading>
-      <Text mt={2} fontSize="xs" color={muted}>{m.type}</Text>
-      <Text mt={4} fontSize="sm" color={muted} minH={{ lg: '60px' }}>{m.tagline}</Text>
-
-      <Box mt={6} pt={6} borderTop="1px solid" borderColor={line}>
-        <Text fontSize="xs" textTransform="uppercase" letterSpacing="0.14em" color={muted}>Total investment</Text>
-        <Text mt={1} fontSize={{ base: '36px', lg: '32px', xl: '40px' }} fontWeight={500} letterSpacing="-0.05em" lineHeight="1.1" whiteSpace="nowrap" sx={{ fontVariantNumeric: 'tabular-nums' }}>
-          {m.total}
-        </Text>
-        <Text mt={1} fontSize="xs" color={muted}>Incl. 18% GST · {m.space}</Text>
-      </Box>
-
-      <Box mt={6} flex={1}>
-        <Button
-          onClick={() => setOpen((v) => !v)}
-          variant="ghost"
-          w="full"
-          justifyContent="space-between"
-          px={0}
-          h={10}
-          fontSize="sm"
-          color={dark ? 'white' : 'ink.900'}
-          _hover={{ bg: 'transparent', color: dark ? 'brand.200' : 'brand.700' }}
-          rightIcon={<Icon as={PiCaretDownBold} boxSize={3} transform={open ? 'rotate(180deg)' : 'none'} transition={`transform 0.4s ${EASE}`} />}
-          aria-expanded={open}
-        >
-          What's included
-        </Button>
-        <Collapse in={open} animateOpacity>
-          <Stack spacing={0} pb={2}>
-            {m.items.map(([label, value]) => (
-              <Flex key={label} justify="space-between" gap={4} py={2.5} borderTop="1px solid" borderColor={line} fontSize="sm">
-                <Text color={muted}>{label}</Text>
-                <Text fontWeight={500} textAlign="right" flexShrink={0} sx={{ fontVariantNumeric: 'tabular-nums' }}>{value}</Text>
-              </Flex>
-            ))}
-          </Stack>
-        </Collapse>
-      </Box>
-
-      <Button
-        as={RouterLink}
-        to={APPLY_URL}
-        mt={6}
-        h={12}
-        variant={dark ? 'light' : 'outline'}
-        rightIcon={<Icon as={PiArrowUpRight} />}
-      >
-        {dark ? 'Talk to us about Signature' : `Apply for ${m.name}`}
-      </Button>
-    </Bezel>
-  );
-};
+const CheckList = ({ items, dark = false }) => (
+  <Stack as="ul" listStyleType="none" spacing={3}>
+    {items.map((item) => (
+      <HStack as="li" key={item} spacing={3} align="flex-start">
+        <Flex mt="3px" w={5} h={5} borderRadius="full" bg={dark ? 'whiteAlpha.200' : 'brand.50'} color={dark ? 'brand.200' : 'brand.700'} align="center" justify="center" flexShrink={0}>
+          <Icon as={dark ? PiPlusBold : PiCheckBold} boxSize={3} />
+        </Flex>
+        <Text color={dark ? 'whiteAlpha.900' : 'gray.700'}>{item}</Text>
+      </HStack>
+    ))}
+  </Stack>
+);
 
 export default function Franchise() {
-  usePageMeta('Franchise Opportunity', 'Own a Whites & Brights laundry franchise. Compare Smart Point, Prime and Signature models, investment and support.');
+  usePageMeta();
   return (
     <Box as="main">
       {/* Hero — full-bleed photo */}
@@ -251,12 +163,12 @@ export default function Franchise() {
             </MotionBox>
             <MotionBox variants={fadeUp} mt={8}>
               <Heading as="h1" fontSize={{ base: '46px', sm: '60px', md: '84px', xl: '96px' }} fontWeight={500} lineHeight="0.95" letterSpacing="-0.05em" maxW="980px">
-                Own a laundry brand <Accent dark>people already trust.</Accent>
+                Start a Whites &amp; Brights <Accent dark>laundry franchise</Accent>
               </Heading>
             </MotionBox>
             <MotionBox variants={fadeUp} mt={8}>
               <Text fontSize={{ base: 'md', md: 'xl' }} color="whiteAlpha.800" maxW="560px">
-                Partner with Whites & Brights to build a profitable, recession-proof business — with our machines, software, marketing and training behind you.
+                A Smart Laundry Point costs Rs 15 lakh + 18% GST (Rs 17.7 lakh in total) and needs 300-350 sq ft. The franchise fee is included. Royalty is 6% of monthly net profit, starting from month 4.
               </Text>
             </MotionBox>
             <MotionBox variants={fadeUp} mt={10}>
@@ -264,19 +176,19 @@ export default function Franchise() {
                 <ArrowButton as={RouterLink} to={APPLY_URL} variant="light" justifyContent="space-between">
                   Apply for a franchise
                 </ArrowButton>
-                <Button as="a" href="#models" variant="glass" h={{ base: 12, md: 14 }} px={6}>
-                  Compare models
+                <Button as="a" href="#smart-laundry-point" variant="glass" h={{ base: 12, md: 14 }} px={6}>
+                  What's included
                 </Button>
               </Stack>
             </MotionBox>
 
-            {/* Market stats */}
+            {/* Key facts */}
             <MotionBox variants={fadeUp} mt={{ base: 16, md: 24 }}>
               <SimpleGrid columns={{ base: 2, lg: 4 }} borderTop="1px solid" borderColor="whiteAlpha.200">
-                {stats.map((s, i) => (
+                {facts.map((s, i) => (
                   <Box key={s.label} pt={6} pb={2} pr={4} pl={{ base: i % 2 ? 4 : 0, lg: i ? 6 : 0 }} borderLeft={{ base: i % 2 ? '1px solid' : 'none', lg: i ? '1px solid' : 'none' }} borderColor="whiteAlpha.200">
                     <Text fontSize={{ base: '32px', md: '48px' }} fontWeight={500} letterSpacing="-0.05em" lineHeight="1" sx={{ fontVariantNumeric: 'tabular-nums' }}>
-                      {s.text || <Counter to={s.value} prefix={s.prefix} suffix={s.suffix} />}
+                      {s.value}
                     </Text>
                     <Text mt={3} fontSize="sm" fontWeight={500}>{s.label}</Text>
                     <Text fontSize="xs" color="whiteAlpha.600">{s.note}</Text>
@@ -306,19 +218,69 @@ export default function Franchise() {
         </Container>
       </Box>
 
-      {/* Models */}
-      <Box id="models" as="section" bg="white" py={{ base: 24, md: 36 }} scrollMarginTop="100px">
+      {/* Smart Laundry Point */}
+      <Box id="smart-laundry-point" as="section" bg="white" py={{ base: 24, md: 36 }} scrollMarginTop="100px">
         <Container>
           <SectionIntro
-            eyebrow="Franchise models"
-            title={<>Three formats. <Accent>Pick your scale.</Accent></>}
-            description="From a compact collection point to a full processing hub. All prices include 18% GST as per Indian Government standards."
+            eyebrow="Smart Laundry Point"
+            title={<>Rs 15 lakh + 18% GST. <Accent>Here's what it covers.</Accent></>}
+            description="That's Rs 17.7 lakh in total, with the franchise fee included. You'll need 300-350 sq ft of shop space."
           />
           <StaggerGroup stagger={0.08}>
-            <SimpleGrid columns={{ base: 1, lg: 3 }} spacing={4} alignItems="stretch">
-              {models.map((m) => (
-                <MotionBox key={m.name} variants={fadeUp} h="100%">
-                  <ModelCard m={m} />
+            <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} alignItems="stretch">
+              <MotionBox variants={fadeUp} h="100%">
+                <Bezel h="100%" inner={{ p: { base: 6, md: 10 } }}>
+                  <Heading as="h3" fontSize={{ base: '2xl', md: '28px' }} fontWeight={500} color="ink.900" mb={6}>
+                    What's included
+                  </Heading>
+                  <CheckList items={included} />
+                </Bezel>
+              </MotionBox>
+              <MotionBox variants={fadeUp} h="100%">
+                <Bezel h="100%" dark inner={{ bg: 'ink.900', color: 'white', p: { base: 6, md: 10 } }}>
+                  <Heading as="h3" fontSize={{ base: '2xl', md: '28px' }} fontWeight={500} mb={6}>
+                    What's extra
+                  </Heading>
+                  <CheckList items={extra} dark />
+                </Bezel>
+              </MotionBox>
+            </SimpleGrid>
+          </StaggerGroup>
+        </Container>
+      </Box>
+
+      {/* Larger formats */}
+      <Box id="larger-formats" as="section" bg="gray.50" py={{ base: 24, md: 36 }} scrollMarginTop="100px">
+        <Container>
+          <SectionIntro
+            eyebrow="Larger formats"
+            title={<>Need more room? <Accent>Two bigger formats.</Accent></>}
+            description="Contact us for current pricing on either format."
+          />
+          <StaggerGroup stagger={0.08}>
+            <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} alignItems="stretch">
+              {formats.map((f) => (
+                <MotionBox key={f.name} variants={fadeUp} h="100%">
+                  <Bezel h="100%" inner={{ p: { base: 6, md: 10 }, display: 'flex', flexDirection: 'column' }}>
+                    <Heading as="h3" fontSize={{ base: '2xl', md: '28px' }} fontWeight={500} color="ink.900">
+                      {f.name}
+                    </Heading>
+                    <Stack as="dl" spacing={0} mt={6} flex={1}>
+                      {[
+                        ['Space', f.space],
+                        ['Model', f.model],
+                        ['Price', 'Contact us for current pricing'],
+                      ].map(([k, v]) => (
+                        <Flex key={k} justify="space-between" gap={6} py={3} borderTop="1px solid" borderColor="gray.100">
+                          <Text as="dt" color="gray.500" fontSize="sm">{k}</Text>
+                          <Text as="dd" color="ink.900" fontWeight={500} textAlign="right">{v}</Text>
+                        </Flex>
+                      ))}
+                    </Stack>
+                    <Link as={RouterLink} to={APPLY_URL} mt={6} display="inline-flex" alignItems="center" gap={2} fontWeight={500} color="ink.900" borderBottom="1px solid" borderColor="ink.900" pb={0.5} alignSelf="flex-start">
+                      Ask about {f.name} <Icon as={PiArrowUpRight} />
+                    </Link>
+                  </Bezel>
                 </MotionBox>
               ))}
             </SimpleGrid>
@@ -327,7 +289,7 @@ export default function Franchise() {
       </Box>
 
       {/* Support */}
-      <Box as="section" bg="gray.50" py={{ base: 24, md: 36 }}>
+      <Box as="section" bg="white" py={{ base: 24, md: 36 }}>
         <Container>
           <SectionIntro
             eyebrow="Support"
@@ -358,8 +320,9 @@ export default function Franchise() {
         </Container>
       </Box>
 
-      {/* Testimonials */}
-      <Box as="section" bg="white" py={{ base: 24, md: 36 }}>
+      {/* Testimonials (hidden until confirmed) */}
+      {SHOW_TESTIMONIALS && (
+      <Box as="section" bg="gray.50" py={{ base: 24, md: 36 }}>
         <Container>
           <SectionIntro eyebrow="Franchise partners" title={<>In their <Accent>own words.</Accent></>} />
           <StaggerGroup stagger={0.1}>
@@ -387,9 +350,10 @@ export default function Franchise() {
           </StaggerGroup>
         </Container>
       </Box>
+      )}
 
       {/* Process */}
-      <Box as="section" bg="gray.50" py={{ base: 24, md: 36 }}>
+      <Box as="section" bg="white" py={{ base: 24, md: 36 }}>
         <Container>
           <SectionIntro
             eyebrow="How to apply"
@@ -416,7 +380,7 @@ export default function Franchise() {
       </Box>
 
       {/* FAQ */}
-      <Box as="section" bg="white" py={{ base: 24, md: 36 }}>
+      <Box as="section" bg="gray.50" py={{ base: 24, md: 36 }}>
         <Container>
           <Grid templateColumns={{ base: '1fr', lg: '5fr 7fr' }} gap={{ base: 10, lg: 20 }}>
             <Reveal>
@@ -437,7 +401,7 @@ export default function Franchise() {
       </Box>
 
       {/* Final CTA */}
-      <Box as="section" bg="gray.50" py={{ base: 16, md: 24 }}>
+      <Box as="section" bg="white" py={{ base: 16, md: 24 }}>
         <Container>
           <Reveal>
             <Bezel radius={40} pad={8} inner={{ bg: 'ink.900', color: 'white', p: { base: 8, md: 16 } }}>

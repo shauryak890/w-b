@@ -48,3 +48,6 @@ client/coverage
 # misc
 *.local
 
+
+# Local release artefacts (rollback copies, review reports)
+/release/

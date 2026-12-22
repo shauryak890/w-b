@@ -1,6 +1,6 @@
 import { ChakraProvider, Box, Flex } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import theme from './theme';
 
 // Components
@@ -26,6 +26,8 @@ import Careers from './pages/Careers';
 import DeleteAccount from './pages/DeleteAccount';
 import Academy from './pages/Academy';
 import NotFound from './pages/NotFound';
+import ServicePage from './pages/ServicePage';
+import Outlet from './pages/Outlet';
 
 // CSS-only so a page is never left invisible if scripts or animations stall
 const pageIn = keyframes`
@@ -41,6 +43,10 @@ function Pages() {
       <Routes location={location}>
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/services/laundry" element={<ServicePage id="laundry" />} />
+        <Route path="/services/dry-cleaning" element={<ServicePage id="dry-cleaning" />} />
+        <Route path="/services/shoe-care" element={<ServicePage id="shoe-care" />} />
+        <Route path="/outlets/:slug" element={<Outlet />} />
         <Route path="/about" element={<About />} />
         <Route path="/academy" element={<Academy />} />
         <Route path="/csr" element={<CSR />} />
@@ -59,19 +65,19 @@ function Pages() {
   );
 }
 
+// Rendered inside a router: BrowserRouter in the browser (src/index.js),
+// StaticRouter when pages are pre-rendered at build time (scripts/prerender.js)
 function App() {
   return (
     <ChakraProvider theme={theme}>
-      <Router>
-        <ScrollToTop />
-        <Flex direction="column" minH="100dvh">
-          <Navbar />
-          <Pages />
-          <Footer />
-          <WhatsappButton />
-          <MobileActionBar />
-        </Flex>
-      </Router>
+      <ScrollToTop />
+      <Flex direction="column" minH="100dvh">
+        <Navbar />
+        <Pages />
+        <Footer />
+        <WhatsappButton />
+        <MobileActionBar />
+      </Flex>
     </ChakraProvider>
   );
 }

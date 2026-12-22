@@ -133,7 +133,7 @@ function RoleRow({ role, index, defaultOpen }) {
 }
 
 export default function Careers() {
-  usePageMeta('Careers', 'Open roles at Whites & Brights: laundry operators and delivery riders in Patna.');
+  usePageMeta();
   return (
     <Box as="main">
       <PageHero

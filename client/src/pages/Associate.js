@@ -27,7 +27,7 @@ const benefits = [
 const nextSteps = ['We review your details', 'A call to understand your area', 'Onboarding and training'];
 
 export default function Associate() {
-  usePageMeta('Become an Associate', 'Partner with WNB Cleantech Pvt Ltd as a Whites & Brights associate in your area.');
+  usePageMeta();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');

@@ -26,10 +26,10 @@ import {
   PiWhatsappLogoFill,
   PiMagnifyingGlassLight,
   PiXBold,
-  PiCaretDownBold,
 } from 'react-icons/pi';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 import PageHero, { SectionIntro } from '../components/PageHero';
+import { PriceRow, PriceTable } from '../components/PriceTable';
 import { MotionBox, Reveal, StaggerGroup, Accent, ArrowButton, Bezel, Label, inputStyles, fadeUp } from '../components/ui';
 import { EASE } from '../theme';
 import {
@@ -48,74 +48,12 @@ import usePageMeta from '../hooks/usePageMeta';
 
 // Keeps section headings clear of the floating navbar + sticky category bar
 const SCROLL_OFFSET = 150;
-// Tables longer than this start collapsed
-const COLLAPSED_ROWS = 8;
 
 const scrollToSection = (id, smooth = true) => {
   const el = document.getElementById(id);
   if (!el) return;
   const top = el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
   window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
-};
-
-/* One priced line: "Saree · Heavy ........ ₹299" */
-const PriceRow = ({ item }) => {
-  const [name, grade] = item.name.split(' · ');
-  return (
-    <Flex as="li" align="baseline" gap={3} py={3} borderTop="1px solid" borderColor="gray.100" fontSize={{ base: 'sm', md: 'md' }}>
-      <Box minW={0}>
-        <Text color="gray.800">
-          {name}
-          {grade && <Text as="span" color="gray.500"> · {grade}</Text>}
-        </Text>
-        {item.note && <Text fontSize="xs" color="brand.700" mt={0.5}>{item.note}</Text>}
-      </Box>
-      <Box flex={1} borderBottom="1px dotted" borderColor="gray.300" transform="translateY(-4px)" minW={4} />
-      <Text fontWeight={600} color="ink.900" flexShrink={0} whiteSpace="nowrap" sx={{ fontVariantNumeric: 'tabular-nums' }}>
-        {formatPrice(item.price)}
-        {item.unit && <Text as="span" fontWeight={400} fontSize="xs" color="gray.500"> /{item.unit}</Text>}
-      </Text>
-    </Flex>
-  );
-};
-
-const PriceTable = ({ title, items }) => {
-  const [open, setOpen] = useState(false);
-  const collapsible = items.length > COLLAPSED_ROWS;
-  const visible = collapsible && !open ? items.slice(0, COLLAPSED_ROWS) : items;
-
-  return (
-    <Bezel inner={{ p: { base: 5, md: 7 } }}>
-      <Flex justify="space-between" align="baseline" mb={3}>
-        <Heading as="h3" fontSize={{ base: 'lg', md: 'xl' }} fontWeight={500} color="ink.900">
-          {title}
-        </Heading>
-        <Label letterSpacing="0.14em">{items.length} items</Label>
-      </Flex>
-      <Box as="ul" listStyleType="none">
-        {visible.map((item) => (
-          <PriceRow key={item.name} item={item} />
-        ))}
-      </Box>
-      {collapsible && (
-        <Button
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          variant="ghost"
-          w="full"
-          mt={3}
-          h="44px"
-          fontSize="sm"
-          color="ink.900"
-          bg="gray.50"
-          _hover={{ bg: 'gray.100' }}
-          rightIcon={<Icon as={PiCaretDownBold} boxSize={3} transform={open ? 'rotate(180deg)' : 'none'} transition={`transform 0.4s ${EASE}`} />}
-        >
-          {open ? 'Show fewer' : `Show all ${items.length}`}
-        </Button>
-      )}
-    </Bezel>
-  );
 };
 
 const CategorySection = ({ cat, index }) => (
@@ -161,6 +99,13 @@ const CategorySection = ({ cat, index }) => (
               ))}
             </Stack>
           </MotionBox>
+          {cat.page && (
+            <MotionBox variants={fadeUp} mt={6}>
+              <Link as={RouterLink} to={cat.page} display="inline-flex" alignItems="center" gap={2} fontWeight={500} color="ink.900" borderBottom="1px solid" borderColor="ink.900" pb={0.5}>
+                More about {cat.short.toLowerCase()} <Icon as={PiArrowUpRight} />
+              </Link>
+            </MotionBox>
+          )}
           {cat.note && (
             <MotionBox variants={fadeUp} mt={6}>
               <Text fontSize="sm" color="ink.700" bg="brand.50" px={4} py={2.5} borderRadius="14px" display="inline-block">
@@ -239,7 +184,7 @@ const SearchResults = ({ query, onClear }) => {
 };
 
 export default function Services() {
-  usePageMeta('Services & Prices', `Full Whites & Brights price list, effective ${PRICES_EFFECTIVE}: laundry by the kilo, dry cleaning, steam press, home linen, shoes, bags and monthly subscriptions.`);
+  usePageMeta();
   const location = useLocation();
   const [active, setActive] = useState(navItems[0].id);
   const [query, setQuery] = useState('');
@@ -389,10 +334,10 @@ export default function Services() {
                     <Icon as={express.icon} boxSize={6} color="brand.300" />
                   </Flex>
                   <Heading mt={5} fontSize={{ base: '40px', md: '64px' }} fontWeight={500} lineHeight="0.98" letterSpacing="-0.05em">
-                    Need it tonight? <Accent dark>Go express.</Accent>
+                    Need it fast? <Accent dark>Go express.</Accent>
                   </Heading>
                   <Text mt={5} color="whiteAlpha.800" fontSize={{ base: 'md', md: 'lg' }} maxW="440px">
-                    Same-day turnaround with priority processing and rush pickup. Same-day ironing adds 20% to the bill — message us to check same-day for anything else.
+                    Ready the same or next day, with priority processing and rush pickup, for 60% over the regular price — a ₹99 item becomes ₹158. Same-day ironing is a separate 20%.
                   </Text>
                   <HStack mt={8} spacing={3} flexWrap="wrap">
                     <ArrowButton as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="light" icon={PiWhatsappLogoFill}>

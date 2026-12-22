@@ -25,6 +25,7 @@ export const formatPrice = (price) => `₹${price.toLocaleString('en-IN')}`;
 export const categories = [
   {
     id: 'laundry-by-kg',
+    page: '/services/laundry',
     tab: 1,
     icon: PiWashingMachineLight,
     title: 'Laundry by KG',
@@ -64,6 +65,7 @@ export const categories = [
   },
   {
     id: 'dry-cleaning',
+    page: '/services/dry-cleaning',
     tab: 2,
     icon: PiCoatHangerLight,
     title: 'Dry Cleaning',
@@ -380,6 +382,7 @@ export const categories = [
   },
   {
     id: 'shoes-bags',
+    page: '/services/shoe-care',
     tab: 7,
     icon: PiSneakerLight,
     title: 'Shoes & Bags',
@@ -449,7 +452,7 @@ export const express = {
   tab: 5,
   icon: PiLightningLight,
   short: 'Express',
-  features: ['Same-day service', 'Priority processing', 'Rush pickup & delivery', 'Order updates by SMS'],
+  features: ['Same or next day', 'Priority processing', 'Rush pickup & delivery', 'Order updates by SMS'],
 };
 
 export const subscriptions = {
@@ -483,6 +486,7 @@ export const business = {
     ['Premium white towels', 90, 'kg'],
     ['Bathrobe', 60],
     ['Spa bedsheet', 40],
+    ['Spa centre clothes · Laundry only', 25],
   ]),
 };
 

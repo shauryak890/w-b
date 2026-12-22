@@ -1,5 +1,6 @@
 import { PiClockLight, PiTShirtLight, PiCurrencyInrLight, PiShieldCheckLight } from 'react-icons/pi';
 import { startingPrice } from './services';
+import { PICKUP_NOTE } from './business';
 
 export const faqCategories = [
   {
@@ -9,15 +10,15 @@ export const faqCategories = [
     questions: [
       {
         q: 'What are your operating hours?',
-        a: 'Our outlets are open Monday to Saturday from 9:00 AM. Closing times vary by outlet — Sona Market closes at 7 PM, Phulwari Sharif and R.K. Puram at 9 PM.',
+        a: 'Monday to Saturday. Sona Market is open 9 AM to 7 PM; R.K. Puram and Phulwari Sharif are open 9 AM to 9 PM. All outlets are closed on Sunday.',
       },
       {
         q: 'How long does the service take?',
-        a: 'Standard turnaround is 48 hours (72–96 hours for woollens and leather jackets). Same-day ironing is available for 20% extra on the bill.',
+        a: 'Standard turnaround is 48 hours (72–96 hours for woollens and leather jackets). Express is ready the same or next day and costs 60% more than the regular price (a ₹99 item becomes ₹158), and same-day ironing is 20% extra.',
       },
       {
         q: 'Do you offer pickup and delivery?',
-        a: 'Yes — pickup and delivery are free. Book through the app, on WhatsApp, or by calling us.',
+        a: `${PICKUP_NOTE} Book through the app, on WhatsApp, or by calling us.`,
       },
     ],
   },

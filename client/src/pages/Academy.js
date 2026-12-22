@@ -195,15 +195,12 @@ const ProgramDetail = ({ program }) => (
 );
 
 export default function Academy() {
-  usePageMeta(
-    'Academy — Laundry Training Programs',
-    'Whites & Brights Academy: five role-based laundry training programs, 10 to 60 days, taught inside working outlets in Patna. Curriculum, fees and how to enrol.'
-  );
+  usePageMeta();
   const [searchParams] = useSearchParams();
   // Deep links such as /academy?program=A1 open on that program
   const linked = (searchParams.get('program') || '').toUpperCase();
   const linkedCode = programs.some((p) => p.code === linked) ? linked : null;
-  const [selected, setSelected] = useState(linkedCode || programs[0].code);
+  const [selected, setSelected] = useState(programs[0].code);
   const detailRef = useRef(null);
   const program = programs.find((p) => p.code === selected) || programs[0];
 
