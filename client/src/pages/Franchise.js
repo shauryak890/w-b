@@ -33,7 +33,7 @@ const HERO_IMAGE = 'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?au
 // Owner-confirmed facts (22 Dec 2026). Do not add payback periods, profit margins
 // or time-to-open figures to this page, its FAQs or its meta tags.
 const facts = [
-  { value: 'Rs 15 lakh', label: '+ 18% GST', note: 'Franchise fee included' },
+  { value: 'Rs 15 lakh', label: '+ 18% GST', note: 'Rs 17.7 lakh in total, franchise fee included' },
   { value: '300–350', label: 'sq ft of space', note: 'For a Smart Laundry Point' },
   { value: '6%', label: 'of monthly net profit', note: 'Royalty, from month 4' },
   { value: '5 years', label: 'Agreement', note: 'Renewable' },
@@ -70,6 +70,13 @@ const extra = [
   'The refundable security deposit',
   'Machine transport and installation',
   'Working capital',
+];
+
+// Larger formats: owner-confirmed sizes and operating model only. Prices are
+// on request; never add payback, margin or guarantee claims here.
+const formats = [
+  { name: 'W&B Prime', space: '400–500 sq ft', model: 'Franchise owned and operated' },
+  { name: 'W&B Signature Enterprise', space: '1,500–2,000 sq ft', model: 'Franchise owned, company operated' },
 ];
 
 const support = [
@@ -109,16 +116,19 @@ const steps = [
   { title: 'Grand opening', text: 'Sign, train, set up — and open your Whites & Brights store.' },
 ];
 
-// Owner-approved FAQs, word for word
+// Owner-approved FAQs, word for word (total and outlet answer updated 22 Dec 2026)
 const faqs = [
-  { q: 'How much does the franchise cost?', a: 'Rs 15 lakh + 18% GST for a Smart Laundry Point, including the franchise fee.' },
+  {
+    q: 'How much does the franchise cost?',
+    a: 'Rs 15 lakh + 18% GST (Rs 17.7 lakh in total) for a Smart Laundry Point, including the franchise fee.',
+  },
   { q: 'What royalty do I pay?', a: '6% of monthly net profit, from month 4. There is no royalty in the first three months.' },
   { q: 'How much space do I need?', a: '300-350 sq ft.' },
   { q: 'How many staff do I need?', a: 'Our standard is one all-rounder and one driver.' },
   { q: 'How long is the agreement?', a: 'Five years, renewable.' },
   {
     q: 'Where are your outlets?',
-    a: 'Three in Patna: Sona Market and RK Puram in Danapur, and Phulwari Sharif. All are franchisee-owned.',
+    a: 'Three in Patna: Sona Market and RK Puram in Danapur, and Phulwari Sharif.',
   },
 ];
 
@@ -160,7 +170,7 @@ export default function Franchise() {
             </MotionBox>
             <MotionBox variants={fadeUp} mt={8}>
               <Text fontSize={{ base: 'md', md: 'xl' }} color="whiteAlpha.800" maxW="560px">
-                A Smart Laundry Point costs Rs 15 lakh + 18% GST and needs 300-350 sq ft. The franchise fee is included. Royalty is 6% of monthly net profit, starting from month 4.
+                A Smart Laundry Point costs Rs 15 lakh + 18% GST (Rs 17.7 lakh in total) and needs 300-350 sq ft. The franchise fee is included. Royalty is 6% of monthly net profit, starting from month 4.
               </Text>
             </MotionBox>
             <MotionBox variants={fadeUp} mt={10}>
@@ -216,7 +226,7 @@ export default function Franchise() {
           <SectionIntro
             eyebrow="Smart Laundry Point"
             title={<>Rs 15 lakh + 18% GST. <Accent>Here's what it covers.</Accent></>}
-            description="The franchise fee is included in the Rs 15 lakh. You'll need 300-350 sq ft of shop space."
+            description="That's Rs 17.7 lakh in total, with the franchise fee included. You'll need 300-350 sq ft of shop space."
           />
           <StaggerGroup stagger={0.08}>
             <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} alignItems="stretch">
@@ -241,8 +251,47 @@ export default function Franchise() {
         </Container>
       </Box>
 
+      {/* Larger formats */}
+      <Box id="larger-formats" as="section" bg="gray.50" py={{ base: 24, md: 36 }} scrollMarginTop="100px">
+        <Container>
+          <SectionIntro
+            eyebrow="Larger formats"
+            title={<>Need more room? <Accent>Two bigger formats.</Accent></>}
+            description="Contact us for current pricing on either format."
+          />
+          <StaggerGroup stagger={0.08}>
+            <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} alignItems="stretch">
+              {formats.map((f) => (
+                <MotionBox key={f.name} variants={fadeUp} h="100%">
+                  <Bezel h="100%" inner={{ p: { base: 6, md: 10 }, display: 'flex', flexDirection: 'column' }}>
+                    <Heading as="h3" fontSize={{ base: '2xl', md: '28px' }} fontWeight={500} color="ink.900">
+                      {f.name}
+                    </Heading>
+                    <Stack as="dl" spacing={0} mt={6} flex={1}>
+                      {[
+                        ['Space', f.space],
+                        ['Model', f.model],
+                        ['Price', 'Contact us for current pricing'],
+                      ].map(([k, v]) => (
+                        <Flex key={k} justify="space-between" gap={6} py={3} borderTop="1px solid" borderColor="gray.100">
+                          <Text as="dt" color="gray.500" fontSize="sm">{k}</Text>
+                          <Text as="dd" color="ink.900" fontWeight={500} textAlign="right">{v}</Text>
+                        </Flex>
+                      ))}
+                    </Stack>
+                    <Link as={RouterLink} to={APPLY_URL} mt={6} display="inline-flex" alignItems="center" gap={2} fontWeight={500} color="ink.900" borderBottom="1px solid" borderColor="ink.900" pb={0.5} alignSelf="flex-start">
+                      Ask about {f.name} <Icon as={PiArrowUpRight} />
+                    </Link>
+                  </Bezel>
+                </MotionBox>
+              ))}
+            </SimpleGrid>
+          </StaggerGroup>
+        </Container>
+      </Box>
+
       {/* Support */}
-      <Box as="section" bg="gray.50" py={{ base: 24, md: 36 }}>
+      <Box as="section" bg="white" py={{ base: 24, md: 36 }}>
         <Container>
           <SectionIntro
             eyebrow="Support"
@@ -274,7 +323,7 @@ export default function Franchise() {
       </Box>
 
       {/* Testimonials */}
-      <Box as="section" bg="white" py={{ base: 24, md: 36 }}>
+      <Box as="section" bg="gray.50" py={{ base: 24, md: 36 }}>
         <Container>
           <SectionIntro eyebrow="Franchise partners" title={<>In their <Accent>own words.</Accent></>} />
           <StaggerGroup stagger={0.1}>
@@ -304,7 +353,7 @@ export default function Franchise() {
       </Box>
 
       {/* Process */}
-      <Box as="section" bg="gray.50" py={{ base: 24, md: 36 }}>
+      <Box as="section" bg="white" py={{ base: 24, md: 36 }}>
         <Container>
           <SectionIntro
             eyebrow="How to apply"
@@ -331,7 +380,7 @@ export default function Franchise() {
       </Box>
 
       {/* FAQ */}
-      <Box as="section" bg="white" py={{ base: 24, md: 36 }}>
+      <Box as="section" bg="gray.50" py={{ base: 24, md: 36 }}>
         <Container>
           <Grid templateColumns={{ base: '1fr', lg: '5fr 7fr' }} gap={{ base: 10, lg: 20 }}>
             <Reveal>
@@ -352,7 +401,7 @@ export default function Franchise() {
       </Box>
 
       {/* Final CTA */}
-      <Box as="section" bg="gray.50" py={{ base: 16, md: 24 }}>
+      <Box as="section" bg="white" py={{ base: 16, md: 24 }}>
         <Container>
           <Reveal>
             <Bezel radius={40} pad={8} inner={{ bg: 'ink.900', color: 'white', p: { base: 8, md: 16 } }}>

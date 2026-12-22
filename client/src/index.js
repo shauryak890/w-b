@@ -16,7 +16,14 @@ const app = (
 // Pages are pre-rendered to static HTML at build time (scripts/prerender.js):
 // attach to that markup instead of rebuilding it.
 if (container.hasChildNodes()) {
-  ReactDOM.hydrateRoot(container, app);
+  ReactDOM.hydrateRoot(container, app, {
+    // Hydration mismatches are recovered from silently in production; count and
+    // log them so they can be checked (window.__hydrationErrors) before a release.
+    onRecoverableError(error) {
+      window.__hydrationErrors = (window.__hydrationErrors || 0) + 1;
+      console.error('Hydration error:', error);
+    },
+  });
 } else {
   ReactDOM.createRoot(container).render(app);
 }

@@ -56,7 +56,7 @@ export const PAGES = {
   ...outletPages,
   '/franchise': {
     title: 'Laundry Franchise in Bihar | Cost Rs 15 Lakh + GST',
-    description: 'Start a Whites & Brights Smart Laundry Point: Rs 15 lakh + 18% GST, 300–350 sq ft, royalty 6% of monthly net profit from month 4.',
+    description: 'Start a Whites & Brights Smart Laundry Point: Rs 15 lakh + 18% GST (Rs 17.7 lakh total), 300–350 sq ft, royalty 6% of monthly net profit from month 4.',
     priority: '0.9',
   },
   '/academy': {

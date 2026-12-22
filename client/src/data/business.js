@@ -10,8 +10,9 @@ export const WHATSAPP_URL =
   WHATSAPP_BASE + '?text=' +
   encodeURIComponent('Hello, I would like to book a pickup with Whites and Brights');
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.whitesandbrights.app';
-// Owner's approved wording; the minimum order and distance limit are not published yet
-export const PICKUP_NOTE = 'Free doorstep pickup and delivery. A minimum order applies for distant addresses.';
+// Owner's approved wording (22 Dec 2026)
+export const PICKUP_NOTE =
+  'Free doorstep pickup and delivery within 5 km of our outlets. Beyond 5 km, a minimum order of Rs 399 applies.';
 
 export const SITE_URL = 'https://whitesandbrights.com';
 export const LEGAL_NAME = 'WNB Cleantech Pvt Ltd';
@@ -42,10 +43,10 @@ export const outlets = [
     slug: 'phulwari-sharif',
     name: 'Anandmai Colony, Phulwari Sharif',
     area: 'Phulwari Sharif',
-    address: 'Anandmai Colony, beside Canara Bank, Phulwari Sharif, Patna',
+    address: 'Anandmai Colony, beside Canara Bank, Phulwari Sharif, Patna - 800002',
     street: 'Anandmai Colony, beside Canara Bank',
     locality: 'Phulwari Sharif, Patna',
-    postalCode: null,
+    postalCode: '800002',
     geo: { lat: 25.5794375, lng: 85.0860625 },
     hours: { days: 'Monday to Saturday', open: '09:00', close: '21:00', label: '9 AM – 9 PM' },
     mapUrl: 'https://maps.app.goo.gl/Bpq5nYxFDE7kg3Vy8',

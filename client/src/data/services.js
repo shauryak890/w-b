@@ -486,6 +486,7 @@ export const business = {
     ['Premium white towels', 90, 'kg'],
     ['Bathrobe', 60],
     ['Spa bedsheet', 40],
+    ['Spa centre clothes · Laundry only', 25],
   ]),
 };
 

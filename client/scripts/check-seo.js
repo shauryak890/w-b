@@ -79,6 +79,14 @@ function checkPage(route, rel, { noindex = false } = {}) {
       fail(route, `contains banned franchise wording ${pattern}`);
     }
   }
+  if (route === '/franchise') {
+    const body = text(html).replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+    if (/guarantee/i.test(body)) fail(route, 'contains a guarantee claim');
+    if (/franchisee-owned/i.test(body)) fail(route, 'still says the outlets are franchisee-owned');
+    for (const must of ['Rs 17.7 lakh', 'W&B Prime', 'W&B Signature Enterprise', 'Contact us for current pricing']) {
+      if (!body.includes(must)) fail(route, `missing "${must}"`);
+    }
+  }
   return { words, h1: text(h1s[0] || '').replace(/\s+/g, ' ').trim() };
 }
 
