@@ -11,8 +11,8 @@ export const WHATSAPP_URL =
   encodeURIComponent('Hello, I would like to book a pickup with Whites and Brights');
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.whitesandbrights.app';
 // Owner's approved wording (22 Dec 2026)
-export const PICKUP_NOTE =
-  'Free doorstep pickup and delivery within 5 km of our outlets. Beyond 5 km, a minimum order of Rs 399 applies.';
+// The minimum order and distance limit are not published yet.
+export const PICKUP_NOTE = 'Free doorstep pickup and delivery. A minimum order applies for distant addresses.';
 
 export const SITE_URL = 'https://whitesandbrights.com';
 export const LEGAL_NAME = 'WNB Cleantech Pvt Ltd';
@@ -27,8 +27,8 @@ export const outlets = [
     slug: 'danapur-sona-market',
     name: 'Sona Market, Danapur',
     area: 'Danapur',
-    address: 'Sona Market, Cant Road, Infront of Danapur Club, Danapur, Patna - 801105',
-    street: 'Sona Market, Cant Road, in front of Danapur Club',
+    address: 'Sona Market, Cantt Road, in front of Danapur Club, Danapur, Patna - 801105',
+    street: 'Sona Market, Cantt Road, in front of Danapur Club',
     locality: 'Danapur, Patna',
     postalCode: '801105',
     geo: { lat: 25.6060973, lng: 85.0373998 },
@@ -59,8 +59,8 @@ export const outlets = [
     slug: 'danapur-rk-puram',
     name: 'R.K. Puram, Danapur',
     area: 'Khagaul Road',
-    address: 'Kalawati Complex, Ward-2, R.K. Puram, near Dream Jwal Apartment Mandir, Khagaul Road, Danapur - 801503',
-    street: 'Kalawati Complex, Ward-2, R.K. Puram, near Dream Jwal Apartment Mandir, Khagaul Road',
+    address: 'Kalawati Complex, Ward-2, R.K. Puram, near Dream Jewel Apartment Mandir, Khagaul Road, Danapur - 801503',
+    street: 'Kalawati Complex, Ward-2, R.K. Puram, near Dream Jewel Apartment Mandir, Khagaul Road',
     locality: 'Danapur, Patna',
     postalCode: '801503',
     geo: { lat: 25.614934, lng: 85.0405576 },

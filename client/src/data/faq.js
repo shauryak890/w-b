@@ -14,7 +14,7 @@ export const faqCategories = [
       },
       {
         q: 'How long does the service take?',
-        a: 'Standard turnaround is 48 hours (72–96 hours for woollens and leather jackets). Express service costs 60% more than the regular price (a ₹99 item becomes ₹158), and same-day ironing is 20% extra.',
+        a: 'Standard turnaround is 48 hours (72–96 hours for woollens and leather jackets). Express is ready the same or next day and costs 60% more than the regular price (a ₹99 item becomes ₹158), and same-day ironing is 20% extra.',
       },
       {
         q: 'Do you offer pickup and delivery?',

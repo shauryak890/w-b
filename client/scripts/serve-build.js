@@ -47,7 +47,9 @@ http
 
     for (const r of rules) {
       const splat = r.from.endsWith('*');
-      const match = splat ? urlPath.startsWith(r.from.slice(0, -1)) : urlPath === r.from;
+      // Netlify ignores a trailing slash when matching a rule (/page/ matches /page)
+      const bare = urlPath.length > 1 ? urlPath.replace(/\/+$/, '') : urlPath;
+      const match = splat ? urlPath.startsWith(r.from.slice(0, -1)) : bare === r.from;
       if (!match) continue;
       const target = splat ? r.to.replace(':splat', urlPath.slice(r.from.length - 1)) : r.to;
       if (r.status === 200) {

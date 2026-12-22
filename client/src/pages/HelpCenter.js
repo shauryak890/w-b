@@ -44,7 +44,7 @@ const topics = [
     title: 'Orders & delivery',
     links: [
       { label: 'Turnaround times', to: '/faq' },
-      { label: 'Same-day express', to: '/services?tab=5' },
+      { label: 'Express, same or next day', to: '/services?tab=5' },
       { label: 'Track your order in the app', href: PLAY_STORE_URL },
     ],
   },

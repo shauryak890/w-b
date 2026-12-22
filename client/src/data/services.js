@@ -452,7 +452,7 @@ export const express = {
   tab: 5,
   icon: PiLightningLight,
   short: 'Express',
-  features: ['Same-day service', 'Priority processing', 'Rush pickup & delivery', 'Order updates by SMS'],
+  features: ['Same or next day', 'Priority processing', 'Rush pickup & delivery', 'Order updates by SMS'],
 };
 
 export const subscriptions = {

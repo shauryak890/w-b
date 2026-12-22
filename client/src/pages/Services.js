@@ -334,10 +334,10 @@ export default function Services() {
                     <Icon as={express.icon} boxSize={6} color="brand.300" />
                   </Flex>
                   <Heading mt={5} fontSize={{ base: '40px', md: '64px' }} fontWeight={500} lineHeight="0.98" letterSpacing="-0.05em">
-                    Need it tonight? <Accent dark>Go express.</Accent>
+                    Need it fast? <Accent dark>Go express.</Accent>
                   </Heading>
                   <Text mt={5} color="whiteAlpha.800" fontSize={{ base: 'md', md: 'lg' }} maxW="440px">
-                    Priority processing and rush pickup for 60% over the regular price — a ₹99 item becomes ₹158. Same-day ironing is a separate 20%. Message us to check same-day for your order.
+                    Ready the same or next day, with priority processing and rush pickup, for 60% over the regular price — a ₹99 item becomes ₹158. Same-day ironing is a separate 20%.
                   </Text>
                   <HStack mt={8} spacing={3} flexWrap="wrap">
                     <ArrowButton as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="light" icon={PiWhatsappLogoFill}>

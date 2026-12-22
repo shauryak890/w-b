@@ -41,10 +41,6 @@ export default function Outlet() {
       q: 'Do you pick up and deliver?',
       a: `${PICKUP_NOTE} Message us on WhatsApp or call ${PHONE_DISPLAY} to book.`,
     },
-    {
-      q: 'Who runs this outlet?',
-      a: 'It is a franchisee-owned Whites & Brights outlet. All three of our outlets in Patna are franchisee-owned.',
-    },
   ];
 
   return (

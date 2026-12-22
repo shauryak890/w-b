@@ -41,12 +41,8 @@ const facts = [
 
 const reasons = [
   {
-    title: 'Recession-proof demand',
-    text: 'Clothes need cleaning in every economy. Laundry stays an essential, repeat service even in downturns.',
-  },
-  {
-    title: 'Cash-based, predictable revenue',
-    text: 'Customers pay on delivery or by subscription — healthy daily cash flow with almost no receivables.',
+    title: 'Cash-based revenue',
+    text: 'Customers pay on delivery or by subscription.',
   },
   {
     title: 'No experience required',
@@ -90,10 +86,12 @@ const support = [
   },
   {
     title: 'Ongoing operations',
-    items: ['Supply chain management', 'Regular business reviews & coaching', '24/7 operational helpdesk', 'Continuous training & updates'],
+    items: ['Supply chain management', 'Regular business reviews & coaching', 'Continuous training & updates'],
   },
 ];
 
+// Hidden until the owner confirms them (22 Dec 2026): set to true to show.
+const SHOW_TESTIMONIALS = false;
 const testimonials = [
   {
     quote:
@@ -322,7 +320,8 @@ export default function Franchise() {
         </Container>
       </Box>
 
-      {/* Testimonials */}
+      {/* Testimonials (hidden until confirmed) */}
+      {SHOW_TESTIMONIALS && (
       <Box as="section" bg="gray.50" py={{ base: 24, md: 36 }}>
         <Container>
           <SectionIntro eyebrow="Franchise partners" title={<>In their <Accent>own words.</Accent></>} />
@@ -351,6 +350,7 @@ export default function Franchise() {
           </StaggerGroup>
         </Container>
       </Box>
+      )}
 
       {/* Process */}
       <Box as="section" bg="white" py={{ base: 24, md: 36 }}>

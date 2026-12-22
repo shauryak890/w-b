@@ -46,7 +46,7 @@ const services = [
   { icon: PiTShirtLight, title: 'Steam Press & Polish', description: 'Pressing, starching, polish', to: '/services?tab=3' },
   { icon: PiHouseLineLight, title: 'Home & Linen', description: 'Blankets, curtains, carpets', to: '/services?tab=4' },
   { icon: PiSneakerLight, title: 'Shoe Care', description: 'Sneakers, leather, suede', to: '/services/shoe-care' },
-  { icon: PiLightningLight, title: 'Express', description: 'Same-day when it matters', to: '/services?tab=5' },
+  { icon: PiLightningLight, title: 'Express', description: 'Same or next day when it matters', to: '/services?tab=5' },
   { icon: PiCalendarCheckLight, title: 'Subscription Plans', description: 'Monthly packs, lower rates', to: '/services?tab=6' },
   { icon: PiBuildingsLight, title: 'Business Laundry', description: 'Spas, salons, hotels', to: '/services?tab=8' },
 ];

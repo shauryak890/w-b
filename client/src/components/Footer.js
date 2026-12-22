@@ -96,7 +96,7 @@ function Footer() {
               </Box>
             </HStack>
             <Text fontSize="sm" color="whiteAlpha.700" maxW="xs" lineHeight="1.7">
-              Laundry, dry cleaning and shoe care for Patna — with free doorstep pickup and a 48-hour turnaround.
+              Laundry, dry cleaning and shoe care for Patna — with free doorstep pickup and a 48-hour standard turnaround.
             </Text>
             <Stack spacing={2.5} fontSize="sm">
               <ChakraLink href={`tel:${PHONE_TEL}`} display="inline-flex" alignItems="center" gap={2.5} color="white" _hover={{ color: 'brand.200' }}>

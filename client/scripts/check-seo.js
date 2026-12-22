@@ -79,10 +79,16 @@ function checkPage(route, rel, { noindex = false } = {}) {
       fail(route, `contains banned franchise wording ${pattern}`);
     }
   }
+  const ogImage = (html.match(/<meta property="og:image" content="([^"]*)"/) || [])[1];
+  if (!ogImage || !/^https:\/\//.test(ogImage)) fail(route, `og:image must be a full https URL, got ${ogImage}`);
+  const plain = text(html).replace(/&amp;/g, '&');
+  for (const banned of [/franchisee-owned/i, /Who runs this outlet/i, /Recession-proof/i, /predictable revenue/i, /24\/7/, /Cant Road/, /Infront/i, /Jwal/, /same-day express|express,? same day|Need it tonight/i, /packing cover/i, /sherwani pants/i, /within 5 km|Rs 399|₹399 minimum/i]) {
+    if (banned.test(plain)) fail(route, `contains ruled-out wording ${banned}`);
+  }
   if (route === '/franchise') {
     const body = text(html).replace(/&amp;/g, '&').replace(/\s+/g, ' ');
     if (/guarantee/i.test(body)) fail(route, 'contains a guarantee claim');
-    if (/franchisee-owned/i.test(body)) fail(route, 'still says the outlets are franchisee-owned');
+    if (/Poonam Singh|Mukesh|In their own words/.test(body)) fail(route, 'testimonials must stay hidden');
     for (const must of ['Rs 17.7 lakh', 'W&B Prime', 'W&B Signature Enterprise', 'Contact us for current pricing']) {
       if (!body.includes(must)) fail(route, `missing "${must}"`);
     }
@@ -108,6 +114,7 @@ for (const route of Object.keys(PAGES)) {
 const robots = read('robots.txt');
 if (!/^Sitemap: https:\/\/whitesandbrights\.com\/sitemap\.xml$/m.test(robots)) fail('robots.txt', 'missing Sitemap line');
 if (/^\/\*\s+\/index\.html\s+200/m.test(read('_redirects'))) fail('_redirects', 'still has the SPA catch-all');
+if (/^\S+\/\s+\S+\s+30[12]/m.test(read('_redirects'))) fail('_redirects', 'has a trailing-slash redirect (can loop on Netlify)');
 
 for (const r of report) console.log(`  ${r.route.padEnd(32)} ${String(r.words).padStart(5)} words  H1: ${r.h1}`);
 if (errors.length) {

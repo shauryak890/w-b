@@ -80,7 +80,7 @@ const steps = [
   },
   {
     title: 'Back at your door',
-    text: 'Pressed, folded and packed — delivered free within 48 hours. Express same-day if you need it.',
+    text: 'Pressed, folded and packed — delivered free on a 48-hour standard turnaround. Express, same or next day, if you need it.',
   },
 ];
 
@@ -255,7 +255,7 @@ export default function Home() {
 
               <MotionBox variants={fadeUp} mt={{ base: 6, md: 8 }}>
                 <Text fontSize={{ base: 'md', md: 'xl' }} color="whiteAlpha.800" maxW="520px" lineHeight="1.6">
-                  Free doorstep pickup across Danapur and Phulwari Sharif. Washed, pressed and folded — back with you in 48 hours.
+                  Free doorstep pickup across Danapur and Phulwari Sharif. Washed, pressed and folded, with a 48-hour standard turnaround.
                 </Text>
               </MotionBox>
 
@@ -321,7 +321,7 @@ export default function Home() {
               <InlineImage src={IMAGES.machines} alt="Commercial washing machines" />
               <Box as="span" color="gray.400">Free pickup from your door.</Box>
               <InlineImage src={IMAGES.folded} alt="Neatly folded laundry" />
-              Pressed, folded and back in <Accent>48 hours</Accent>.
+              Pressed and folded, on a <Accent>48-hour standard turnaround</Accent>.
             </Heading>
           </Reveal>
         </Container>
@@ -386,8 +386,8 @@ export default function Home() {
                 colSpan={{ md: 7 }}
                 to="/services?tab=5"
                 icon={PiLightningLight}
-                title="Express, same day"
-                text="Need it tonight? Priority processing with rush pickup and delivery."
+                title="Express, same or next day"
+                text="Need it fast? Priority processing with rush pickup and delivery."
                 dark
               >
                 <Text fontSize={{ base: '64px', md: '96px' }} fontWeight={500} letterSpacing="-0.06em" lineHeight="0.9" color="brand.300">

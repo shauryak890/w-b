@@ -17,7 +17,7 @@ import { PLAY_STORE_URL } from '../data/business';
 const features = [
   { icon: PiTruckLight, title: 'Free doorstep pickup & delivery' },
   { icon: PiMapPinLight, title: 'Track every order, live' },
-  { icon: PiLightningLight, title: 'Same-day express when you need it' },
+  { icon: PiLightningLight, title: 'Express, same or next day, when you need it' },
 ];
 
 const appServices = [
