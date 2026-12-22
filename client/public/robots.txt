@@ -1,3 +1,19 @@
-# https://www.robotstxt.org/robotstxt.html
+# Whites & Brights — https://whitesandbrights.com
+# Search engines and AI crawlers are welcome on every public page.
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+Allow: /
+Disallow: /account
+Disallow: /checkout
+
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /account
+Disallow: /checkout
+
+Sitemap: https://whitesandbrights.com/sitemap.xml

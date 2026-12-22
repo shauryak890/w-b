@@ -110,7 +110,7 @@ const Outlets = () => {
 };
 
 export default function Contact() {
-  usePageMeta('Contact', 'Book a pickup, ask a question or visit one of three Whites & Brights outlets in Patna.');
+  usePageMeta();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');

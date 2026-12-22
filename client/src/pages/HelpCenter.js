@@ -113,7 +113,7 @@ const TopicLink = ({ link }) => (
 );
 
 export default function HelpCenter() {
-  usePageMeta('Help Centre', 'Quick actions, guides and answers for Whites & Brights customers.');
+  usePageMeta();
   return (
     <Box as="main">
       <PageHero

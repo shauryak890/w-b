@@ -1,5 +1,6 @@
 import { PiClockLight, PiTShirtLight, PiCurrencyInrLight, PiShieldCheckLight } from 'react-icons/pi';
 import { startingPrice } from './services';
+import { PICKUP_NOTE } from './business';
 
 export const faqCategories = [
   {
@@ -9,7 +10,7 @@ export const faqCategories = [
     questions: [
       {
         q: 'What are your operating hours?',
-        a: 'Our outlets are open Monday to Saturday from 9:00 AM. Closing times vary by outlet — Sona Market closes at 7 PM, Phulwari Sharif and R.K. Puram at 9 PM.',
+        a: 'Monday to Saturday. Sona Market is open 9 AM to 7 PM; R.K. Puram and Phulwari Sharif are open 9 AM to 9 PM. All outlets are closed on Sunday.',
       },
       {
         q: 'How long does the service take?',
@@ -17,7 +18,7 @@ export const faqCategories = [
       },
       {
         q: 'Do you offer pickup and delivery?',
-        a: 'Yes — pickup and delivery are free. Book through the app, on WhatsApp, or by calling us.',
+        a: `${PICKUP_NOTE} Book through the app, on WhatsApp, or by calling us.`,
       },
     ],
   },

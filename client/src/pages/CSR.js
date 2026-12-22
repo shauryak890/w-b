@@ -42,7 +42,7 @@ const ways = [
 ];
 
 export default function CSR() {
-  usePageMeta('CSR — Do Roti', 'Do Roti is the Whites & Brights initiative providing fresh meals to homeless and hungry people in Patna.');
+  usePageMeta();
   return (
     <Box as="main">
       <PageHero

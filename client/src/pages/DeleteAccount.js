@@ -15,8 +15,6 @@ import { WHATSAPP_BASE, EMAIL, PHONE_DISPLAY } from '../data/business';
 const WHATSAPP_URL = `${WHATSAPP_BASE}?text=Please%20delete%20my%20Whites%20and%20Brights%20account`;
 const EMAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent('Delete my account')}`;
 
-const META_TITLE = 'Delete Account | Whites and Brights';
-const META_DESCRIPTION = 'How to request deletion of your Whites and Brights app account and data.';
 
 const OptionLabel = ({ children }) => (
   <Text fontSize="11px" letterSpacing="0.16em" textTransform="uppercase" color="brand.700" fontWeight={500}>
@@ -25,7 +23,7 @@ const OptionLabel = ({ children }) => (
 );
 
 export default function DeleteAccount() {
-  usePageMeta(META_TITLE, META_DESCRIPTION, { full: true });
+  usePageMeta();
 
   return (
     <Box as="main">

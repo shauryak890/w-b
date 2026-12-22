@@ -10,7 +10,7 @@ import { WHATSAPP_URL } from '../data/business';
 import usePageMeta from '../hooks/usePageMeta';
 
 export default function FAQ() {
-  usePageMeta('FAQ', 'Answers about pickups, pricing, garment care and policies at Whites & Brights.');
+  usePageMeta();
   const [query, setQuery] = useState('');
 
   const filtered = useMemo(() => {

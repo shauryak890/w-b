@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useRef } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   Box,
   Button,
@@ -197,8 +197,10 @@ const ServiceTile = ({ to, icon, title, price, unit, text, image, dark, children
 );
 
 export default function Home() {
-  usePageMeta('Whites & Brights | Laundry & Dry Cleaning in Patna', 'Laundry, dry cleaning and shoe care in Patna with free doorstep pickup and 48-hour turnaround. Rated 4.9 on Google.', { full: true });
+  usePageMeta();
   const prefersReducedMotion = useReducedMotion();
+  const [sceneReady, setSceneReady] = useState(false);
+  useEffect(() => setSceneReady(true), []);
   const processRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: processRef, offset: ['start 70%', 'end 60%'] });
   const lineProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -213,9 +215,12 @@ export default function Home() {
           bg="radial-gradient(120% 90% at 85% 20%, #0B5C6A 0%, #073A44 38%, #061D23 75%)"
         />
 
-        <Suspense fallback={null}>
-          <HeroScene reducedMotion={!!prefersReducedMotion} />
-        </Suspense>
+        {/* Browser-only: mounted after hydration so the pre-rendered HTML matches */}
+        {sceneReady && (
+          <Suspense fallback={null}>
+            <HeroScene reducedMotion={!!prefersReducedMotion} />
+          </Suspense>
+        )}
 
         {/* Left scrim keeps copy legible over the scene */}
         <Box
@@ -344,7 +349,7 @@ export default function Home() {
               <ServiceTile
                 colSpan={{ md: 7 }}
                 rowSpan={{ md: 2 }}
-                to="/services?tab=1"
+                to="/services/laundry"
                 icon={PiWashingMachineLight}
                 title="Laundry by the kilo"
                 text="Wash & fold or wash & iron for everyday clothes. Sorted by colour and fabric, premium detergents."
@@ -354,7 +359,7 @@ export default function Home() {
               />
               <ServiceTile
                 colSpan={{ md: 5 }}
-                to="/services?tab=2"
+                to="/services/dry-cleaning"
                 icon={PiCoatHangerLight}
                 title="Dry cleaning"
                 text="Suits, sarees, lehengas and delicates — hand-finished and hung."
@@ -362,7 +367,7 @@ export default function Home() {
               />
               <ServiceTile
                 colSpan={{ md: 5 }}
-                to="/services?tab=7"
+                to="/services/shoe-care"
                 icon={PiSneakerLight}
                 title="Shoes & bags"
                 text="Deep cleaning for sneakers, leather and suede shoes, handbags and backpacks."

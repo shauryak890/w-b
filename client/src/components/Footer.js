@@ -5,7 +5,7 @@ import { PiFacebookLogo, PiInstagramLogo, PiArrowUpBold, PiArrowUpRight, PiPhone
 import { ArrowButton, Accent, Reveal } from './ui';
 import BrandMark from './BrandMark';
 import { EASE } from '../theme';
-import { outlets, PHONE_DISPLAY, PHONE_TEL, EMAIL, PLAY_STORE_URL } from '../data/business';
+import { outlets, outletPath, PHONE_DISPLAY, PHONE_TEL, EMAIL, PLAY_STORE_URL } from '../data/business';
 
 const FooterLink = ({ to, children }) => (
   <ChakraLink
@@ -37,11 +37,12 @@ const companyLinks = [
 ];
 
 const serviceLinks = [
-  { label: 'Laundry by KG', to: '/services?tab=1' },
-  { label: 'Dry cleaning', to: '/services?tab=2' },
+  { label: 'Laundry by KG', to: '/services/laundry' },
+  { label: 'Dry cleaning', to: '/services/dry-cleaning' },
+  { label: 'Shoe care', to: '/services/shoe-care' },
   { label: 'Steam press & polish', to: '/services?tab=3' },
   { label: 'Home & linen', to: '/services?tab=4' },
-  { label: 'Shoes & bags', to: '/services?tab=7' },
+  { label: 'Full price list', to: '/services' },
   { label: 'Express', to: '/services?tab=5' },
   { label: 'Subscription plans', to: '/services?tab=6' },
 ];
@@ -136,12 +137,12 @@ function Footer() {
             <ColumnTitle>Outlets</ColumnTitle>
             <Stack spacing={4}>
               {outlets.map((o) => (
-                <ChakraLink key={o.id} href={o.mapUrl} isExternal role="group" display="block">
+                <ChakraLink key={o.id} as={RouterLink} to={outletPath(o)} role="group" display="block">
                   <Flex align="center" gap={1.5} color="white" fontSize="sm" fontWeight={500}>
                     {o.name}
                     <Icon as={PiArrowUpRight} boxSize={3.5} color="whiteAlpha.500" transition={`transform 0.4s ${EASE}`} _groupHover={{ transform: 'translate(2px,-2px)', color: 'brand.200' }} />
                   </Flex>
-                  <Text fontSize="xs" color="whiteAlpha.600" mt={0.5}>Open till {o.closes}</Text>
+                  <Text fontSize="xs" color="whiteAlpha.600" mt={0.5}>Mon–Sat, {o.hours.label}</Text>
                 </ChakraLink>
               ))}
             </Stack>
@@ -175,7 +176,7 @@ function Footer() {
           pr={{ md: 16 }}
         >
           <Box fontSize="xs" color="whiteAlpha.500">
-            <Text>&copy; {new Date().getFullYear()} WNB Cleantech Pvt Ltd · CIN U96010BR2025PTC077191</Text>
+            <Text suppressHydrationWarning>&copy; {new Date().getFullYear()} WNB Cleantech Pvt Ltd · CIN U96010BR2025PTC077191</Text>
           </Box>
           <HStack spacing={5} fontSize="sm" flexWrap="wrap">
             <FooterLink to="/policies/terms-of-service">Terms</FooterLink>

@@ -38,7 +38,7 @@ const apart = [
 ];
 
 export default function About() {
-  usePageMeta('About Us', 'The story, mission and values behind Whites & Brights, premium eco-conscious laundry in Patna.');
+  usePageMeta();
   const facts = [
     { value: outlets.length, label: 'Outlets in Patna' },
     { value: AVG_RATING, label: 'Google rating', star: true },

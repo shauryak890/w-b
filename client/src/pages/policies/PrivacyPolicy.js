@@ -128,6 +128,6 @@ const sections = [
 ];
 
 export default function PrivacyPolicy() {
-  usePageMeta('Privacy Policy', 'How Whites & Brights collects, uses and protects your personal information.');
+  usePageMeta();
   return <LegalLayout eyebrow="Legal" title="Privacy" accent="policy." lastUpdated="May 19, 2025" sections={sections} />;
 }

@@ -6,7 +6,7 @@ import { StaggerGroup, MotionBox, Accent, ArrowButton, fadeUp } from '../compone
 import usePageMeta from '../hooks/usePageMeta';
 
 export default function NotFound() {
-  usePageMeta('Page not found');
+  usePageMeta();
 
   return (
     <Box as="main" bg="gray.50" pt={{ base: 36, md: 48 }} pb={{ base: 24, md: 36 }}>
