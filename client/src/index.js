@@ -4,6 +4,15 @@ import { BrowserRouter } from 'react-router-dom';
 import './index.css';
 import App from './App';
 
+// Netlify serves /page/ with the same pre-rendered file as /page. Drop the trailing
+// slash from the address bar (no redirect, no reload) so the app renders exactly
+// what was pre-rendered; otherwise active-link styling would differ and React
+// would have to re-render the page.
+const { pathname, search, hash } = window.location;
+if (pathname.length > 1 && pathname.endsWith('/')) {
+  window.history.replaceState(window.history.state, '', pathname.replace(/\/+$/, '') + search + hash);
+}
+
 const container = document.getElementById('root');
 const app = (
   <React.StrictMode>
